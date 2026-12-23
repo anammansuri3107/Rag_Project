@@ -1,0 +1,66 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+.venv_aws/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# LangChain
+.langchain/
+
+# RAG and vector databases
+chroma/
+chroma_db/
+vector_db/
+qdrant_storage/
+
+# Uploaded documents
+uploads/
+data/uploads/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# AWS credentials
+.aws/
+credentials
+
+# Node.js (if frontend uses Node)
+node_modules/

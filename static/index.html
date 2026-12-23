@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KnowSpace - Knowledge Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f5f5fa;
+    color: #25213b;
+}
+
+/* LOGIN PAGE */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-left {
+    width: 50%;
+    background: #34205f;
+    color: white;
+    padding: 90px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-left h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.auth-left p {
+    color: #ded6f3;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.auth-right {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #0000000d;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 18px;
+    border: 1px solid #ddd9e8;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #7654bd;
+}
+
+button {
+    background: #6845a5;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #513487;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.switch-text span {
+    color: #6845a5;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6845a5;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #34205f;
+    color: white;
+    position: fixed;
+    height: 100vh;
+    padding: 28px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 45px;
+}
+
+.sidebar p {
+    color: #d9d0ed;
+    font-size: 14px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-top: 25px;
+    background: #4a3476;
+    text-align: left;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.org-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.org-row input {
+    margin-bottom: 0;
+}
+
+.org-row select {
+    margin-bottom: 0;
+}
+
+.document-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    gap: 10px;
+}
+
+.status {
+    color: #6845a5;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.delete-btn {
+    background: #d9534f;
+    padding: 8px 12px;
+}
+
+.ask-answer {
+    background: #f5f2fb;
+    padding: 18px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 750px) {
+    .auth-page {
+        flex-direction: column;
+    }
+
+    .auth-left, .auth-right {
+        width: 100%;
+    }
+
+    .auth-left {
+        padding: 40px 25px;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .org-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN / REGISTER -->
+
+<div class="auth-page" id="authPage">
+
+    <div class="auth-left">
+        <h1>KnowSpace.</h1>
+        <h2>Knowledge, organized.</h2>
+        <p>
+            Your centralized knowledge management platform.
+            Upload documents, manage organizations and get
+            intelligent answers from your knowledge base.
+        </p>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-card">
+
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authDescription">Login to your account.</p>
+
+            <form id="authForm">
+
+                <div id="nameField" class="hidden">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+
+                <label>Email Address</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+
+                <label>Password</label>
+                <input type="password" id="password" required placeholder="Enter your password">
+
+                <button type="submit" class="full-btn" id="authButton">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="switch-text">
+                <span id="switchText">Don't have an account? Register</span>
+                <span onclick="toggleForm()" id="switchButton">Register</span>
+            </div>
+
+            <div class="message" id="authMessage"></div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+    <aside class="sidebar">
+        <h2>KnowSpace.</h2>
+        <p>Knowledge Management</p>
+        <p>Manage your organizations and documents in one place.</p>
+
+        <button onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <span id="welcomeUser"></span>
+        </div>
+
+        <!-- ORGANIZATION -->
+
+        <div class="card">
+            <h3>Organizations</h3>
+            <p>Create an organization or select an existing one.</p>
+
+            <div class="org-row">
+                <input type="text" id="orgName" placeholder="Enter organization name">
+                <button onclick="createOrganization()">Create Organization</button>
+            </div>
+
+            <br>
+
+            <label>Select Organization</label>
+            <select id="orgSelect" onchange="loadDocuments()">
+                <option value="">Select an organization</option>
+            </select>
+        </div>
+
+
+        <!-- UPLOAD DOCUMENT -->
+
+        <div class="card">
+            <h3>Upload Documents</h3>
+            <p>Upload PDF or TXT files to your selected organization.</p>
+
+            <input type="file" id="fileInput" accept=".pdf,.txt">
+
+            <button onclick="uploadDocument()">Upload Document</button>
+
+            <div class="message" id="uploadMessage"></div>
+        </div>
+
+
+        <!-- DOCUMENT LIST -->
+
+        <div class="card">
+            <h3>Your Documents</h3>
+            <div id="documentList">
+                Select an organization to view documents.
+            </div>
+        </div>
+
+
+        <!-- ASK DOCUMENTS -->
+
+        <div class="card">
+            <h3>Ask My Documents</h3>
+            <p>Ask questions based on your uploaded documents.</p>
+
+            <textarea id="questionInput" rows="4"
+                placeholder="Enter your question here..."></textarea>
+
+            <button onclick="askQuestion()">Ask Question</button>
+
+            <div id="answerBox"></div>
+        </div>
+
+    </main>
+</div>
+
+
+<script>
+
+let isLogin = true;
+
+
+// SWITCH LOGIN AND REGISTER
+
+function toggleForm() {
+
+    isLogin = !isLogin;
+
+    document.getElementById("authTitle").innerText =
+        isLogin ? "Welcome Back" : "Create Account";
+
+    document.getElementById("authDescription").innerText =
+        isLogin ? "Login to your account." : "Register to get started.";
+
+    document.getElementById("authButton").innerText =
+        isLogin ? "Login" : "Register";
+
+    document.getElementById("nameField").classList.toggle("hidden", isLogin);
+
+    document.getElementById("switchText").innerText =
+        isLogin ? "Don't have an account?" : "Already have an account?";
+
+    document.getElementById("switchButton").innerText =
+        isLogin ? "Register" : "Login";
+
+    document.getElementById("authMessage").innerText = "";
+}
+
+
+// LOGIN / REGISTER
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("authMessage");
+
+    try {
+
+        if (isLogin) {
+
+            const formData = new URLSearchParams();
+
+            formData.append("username", email);
+            formData.append("password", password);
+
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Login failed");
+            }
+
+            localStorage.setItem("access_token", data.access_token);
+
+            showDashboard();
+
+        } else {
+
+            const name = document.getElementById("name").value;
+
+            const response = await fetch("/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Registration failed");
+            }
+
+            message.innerText = "Registration successful! Please login.";
+
+            toggleForm();
+            document.getElementById("authMessage").innerText =
+                "Registration successful! Please login.";
+
+        }
+
+    } catch(error) {
+
+        message.innerText = error.message;
+
+    }
+
+});
+
+
+// AUTHENTICATED API REQUEST
+
+async function apiRequest(url, options = {}) {
+
+    const token = localStorage.getItem("access_token");
+
+    const headers = {
+        ...(options.headers || {}),
+        "Authorization": "Bearer " + token
+    };
+
+    const response = await fetch(url, {
+        ...options,
+        headers: headers
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.detail || "Something went wrong");
+    }
+
+    return data;
+}
+
+
+// SHOW DASHBOARD
+
+async function showDashboard() {
+
+    document.getElementById("authPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    await loadOrganizations();
+
+}
+
+
+// LOAD ORGANIZATIONS
+
+async function loadOrganizations() {
+
+    try {
+
+        const organizations = await apiRequest("/my-organizations");
+
+        const select = document.getElementById("orgSelect");
+
+        select.innerHTML = '<option value="">Select an organization</option>';
+
+        organizations.forEach(org => {
+
+            const option = document.createElement("option");
+
+            option.value = org.organization_id;
+            option.textContent = org.name;
+
+            select.appendChild(option);
+
+        });
+
+    } catch(error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// CREATE ORGANIZATION
+
+async function createOrganization() {
+
+    const name = document.getElementById("orgName").value.trim();
+
+    if (!name) {
+        alert("Please enter an organization name.");
+        return;
+    }
+
+    try {
+
+        await apiRequest("/organizations", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name
+            })
+        });
+
+        document.getElementById("orgName").value = "";
+
+        await loadOrganizations();
+
+        alert("Organization created successfully!");
+
+    } catch(error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// GET SELECTED ORGANIZATION
+
+function getSelectedOrg() {
+
+    return document.getElementById("orgSelect").value;
+
+}
+
+
+// UPLOAD DOCUMENT
+
+async function uploadDocument() {
+
+    const orgId = getSelectedOrg();
+    const file = document.getElementById("fileInput").files[0];
+
+    if (!orgId) {
+        alert("Please select an organization.");
+        return;
+    }
+
+    if (!file) {
+        alert("Please select a file.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    try {
+
+        const data = await apiRequest(
+            "/upload?org_id=" + encodeURIComponent(orgId),
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        document.getElementById("uploadMessage").innerText = data.message;
+
+        document.getElementById("fileInput").value = "";
+
+        loadDocuments();
+
+    } catch(error) {
+
+        document.getElementById("uploadMessage").innerText = error.message;
+
+    }
+
+}
+
+
+// LOAD DOCUMENTS
+
+async function loadDocuments() {
+
+    const orgId = getSelectedOrg();
+
+    const list = document.getElementById("documentList");
+
+    if (!orgId) {
+        list.innerText = "Select an organization to view documents.";
+        return;
+    }
+
+    try {
+
+        const documents = await apiRequest(
+            "/organizations/" + encodeURIComponent(orgId) + "/documents"
+        );
+
+        list.innerHTML = "";
+
+        if (documents.length === 0) {
+            list.innerText = "No documents uploaded yet.";
+            return;
+        }
+
+        documents.forEach(doc => {
+
+            const item = document.createElement("div");
+            item.className = "document-item";
+
+            const name = document.createElement("strong");
+            name.textContent = doc.file_name;
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = doc.status;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "Delete";
+            deleteButton.onclick = () => deleteDocument(doc.document_id);
+
+            item.appendChild(name);
+            item.appendChild(status);
+            item.appendChild(deleteButton);
+
+            list.appendChild(item);
+
+        });
+
+    } catch(error) {
+
+        list.innerText = error.message;
+
+    }
+
+}
+
+
+// DELETE DOCUMENT
+
+async function deleteDocument(documentId) {
+
+    if (!confirm("Are you sure you want to delete this document?")) {
+        return;
+    }
+
+    try {
+
+        await apiRequest("/documents/" + documentId, {
+            method: "DELETE"
+        });
+
+        await loadDocuments();
+
+        alert("Document deleted successfully!");
+
+    } catch(error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ASK QUESTION
+
+// ASK QUESTION
+
+async function askQuestion() {
+
+    const orgId = getSelectedOrg();
+    const question = document.getElementById("questionInput").value.trim();
+    const answerBox = document.getElementById("answerBox");
+
+    if (!orgId) {
+        alert("Please select an organization.");
+        return;
+    }
+
+    if (!question) {
+        alert("Please enter a question.");
+        return;
+    }
+
+    answerBox.innerText = "Getting your answer...";
+
+    try {
+
+        const data = await apiRequest("/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question,
+                org_id: orgId
+            })
+        });
+
+        answerBox.innerHTML = "";
+
+        const result = document.createElement("div");
+        result.className = "ask-answer";
+
+        // Display only the AI-generated answer
+        result.textContent = typeof data === "string"
+            ? data
+            : data.answer || "No answer found.";
+
+        answerBox.appendChild(result);
+
+    } catch (error) {
+
+        answerBox.innerText = error.message;
+
+    }
+
+}
+
+
+
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("access_token");
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("authPage").style.display = "flex";
+
+}
+
+
+// RESTORE LOGIN SESSION
+
+if (localStorage.getItem("access_token")) {
+    showDashboard();
+}
+
+// Automatically refresh document status
+setInterval(() => {
+    if (getSelectedOrg()) {
+        loadDocuments();
+    }
+}, 5000);
+
+</script>
+
+</body>
+</html>
