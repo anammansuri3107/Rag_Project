@@ -1,0 +1,58 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: rag_user
+      RABBITMQ_DEFAULT_PASS: rag_password
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/
+      CLOUDAMQP_URL: ${CLOUDAMQP_URL:-amqp://rag_user:rag_password@rabbitmq:5672/%2F}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes:
+      - uploads:/app/uploads
+      - vector_db:/app/vector_db
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["python", "-m", "rabbitmq.consumer"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017/
+      CLOUDAMQP_URL: ${CLOUDAMQP_URL:-amqp://rag_user:rag_password@rabbitmq:5672/%2F}
+    volumes:
+      - uploads:/app/uploads
+      - vector_db:/app/vector_db
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
+  uploads:
+  vector_db:

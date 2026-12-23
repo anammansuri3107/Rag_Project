@@ -11,3 +11,16 @@
 6. Open http://127.0.0.1:8000 in your browser.
 
 Note: the first upload downloads a small embedding model (~90 MB). This happens only once.
+
+## Run with Docker Compose
+1. Set `GROQ_API_KEY` in your shell or in a `.env` file in the project directory.
+2. Start the API, MongoDB, RabbitMQ, and document worker:
+   ```sh
+   docker compose up --build
+   ```
+3. Open http://localhost:8000.
+
+Compose stores MongoDB data, uploaded files, and the vector database in named volumes.
+The default RabbitMQ credentials are for local development; change them before exposing
+the services outside your machine. Set `CLOUDAMQP_URL` to use an external RabbitMQ
+instance instead of the local Compose service.
